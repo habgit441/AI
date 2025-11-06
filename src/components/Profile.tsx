@@ -1,400 +1,169 @@
 import React, { useState } from 'react';
-import { 
-  User, 
-  ArrowRight, 
-  Settings, 
-  Heart,
-  Users,
-  Film,
-  Calendar,
-  Award,
-  Share2,
-  Edit3,
-  Plus
-} from 'lucide-react';
-import type { Page } from '../App';
+import { motion } from 'framer-motion';
+import { Camera, Mail, Calendar, Edit2, Save, X } from 'lucide-react';
 
-interface ProfileProps {
-  onNavigate: (page: Page) => void;
-  user: {
-    name: string;
-    email: string;
-    avatar: string;
-    followers: number;
-    following: number;
-    projects: number;
+
+export const Profile: React.FC = () => {
+  const [isEditing, setIsEditing] = useState(false);
+  const [profile, setProfile] = useState({
+    name: 'Alex Johnson',
+    username: '@alexjohnson',
+    email: 'alex.johnson@example.com',
+    bio: 'Creative professional | AI enthusiast | Video editor',
+    joinDate: 'January 2024',
+    avatar: 'https://images.pexels.com/photos/1043471/pexels-photo-1043471.jpeg?auto=compress&cs=tinysrgb&w=200'
+  });
+
+  const [editedProfile, setEditedProfile] = useState(profile);
+
+  const handleSave = () => {
+    setProfile(editedProfile);
+    setIsEditing(false);
   };
-}
 
-const Profile: React.FC<ProfileProps> = ({ onNavigate, user }) => {
-  const [activeTab, setActiveTab] = useState('projects');
-
-  const userProjects = [
-    {
-      id: 1,
-      title: 'Epic Fantasy Adventure',
-      type: 'Feature Film',
-      status: 'In Progress',
-      thumbnail: 'https://images.pexels.com/photos/1587927/pexels-photo-1587927.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop',
-      likes: 234,
-      views: 1567,
-      createdAt: '2 weeks ago'
-    },
-    {
-      id: 2,
-      title: 'Tech Startup Documentary',
-      type: 'Documentary',
-      status: 'Completed',
-      thumbnail: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop',
-      likes: 156,
-      views: 892,
-      createdAt: '1 month ago'
-    },
-    {
-      id: 3,
-      title: 'Mystery Short Film',
-      type: 'Short Film',
-      status: 'Draft',
-      thumbnail: 'https://images.pexels.com/photos/1029604/pexels-photo-1029604.jpeg?auto=compress&cs=tinysrgb&w=300&h=200&fit=crop',
-      likes: 89,
-      views: 445,
-      createdAt: '3 weeks ago'
-    }
-  ];
-
-  const followers = [
-    {
-      id: 1,
-      name: 'Sarah Chen',
-      username: '@sarahc',
-      avatar: 'https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop',
-      isFollowing: true
-    },
-    {
-      id: 2,
-      name: 'Marcus Webb',
-      username: '@mwebb',
-      avatar: 'https://images.pexels.com/photos/1681010/pexels-photo-1681010.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop',
-      isFollowing: false
-    },
-    {
-      id: 3,
-      name: 'Elena Rodriguez',
-      username: '@elena_r',
-      avatar: 'https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&fit=crop',
-      isFollowing: true
-    }
-  ];
-
-  const achievements = [
-    {
-      id: 1,
-      title: 'First Story',
-      description: 'Created your first AI-generated story',
-      icon: Film,
-      earned: true,
-      earnedAt: '2 months ago'
-    },
-    {
-      id: 2,
-      title: 'Scene Master',
-      description: 'Built 50+ scenes across all projects',
-      icon: Award,
-      earned: true,
-      earnedAt: '3 weeks ago'
-    },
-    {
-      id: 3,
-      title: 'Community Favorite',
-      description: 'Received 100+ likes on your content',
-      icon: Heart,
-      earned: false,
-      earnedAt: null
-    },
-    {
-      id: 4,
-      title: 'Collaborator',
-      description: 'Worked with 10+ team members',
-      icon: Users,
-      earned: false,
-      earnedAt: null
-    }
-  ];
-
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'In Progress': return 'text-orange-400 bg-orange-500/20';
-      case 'Completed': return 'text-green-400 bg-green-500/20';
-      case 'Draft': return 'text-slate-400 bg-slate-500/20';
-      default: return 'text-slate-400 bg-slate-500/20';
-    }
+  const handleCancel = () => {
+    setEditedProfile(profile);
+    setIsEditing(false);
   };
+
+  const userTemplates = [
+    {
+      id: '1',
+      title: 'My Business Intro',
+      creator: profile.username,
+      thumbnail: 'https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=800',
+      likes: 1200,
+      shares: 400
+    },
+    {
+      id: '2',
+      title: 'Brand Story',
+      creator: profile.username,
+      thumbnail: 'https://images.pexels.com/photos/3184339/pexels-photo-3184339.jpeg?auto=compress&cs=tinysrgb&w=800',
+      likes: 2100,
+      shares: 650
+    },
+    {
+      id: '3',
+      title: 'Product Showcase',
+      creator: profile.username,
+      thumbnail: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800',
+      likes: 1800,
+      shares: 520
+    }
+  ];
 
   return (
-    <div className="min-h-screen bg-slate-950 py-8 px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-blue-50 py-12 px-4">
       <div className="max-w-7xl mx-auto">
-        {/* Header */}
-        <div className="mb-8">
-          <button
-            onClick={() => onNavigate('dashboard')}
-            className="text-purple-400 hover:text-purple-300 mb-4 flex items-center space-x-2 transition-colors duration-200"
-          >
-            <ArrowRight className="h-4 w-4 rotate-180" />
-            <span>Back to Dashboard</span>
-          </button>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="bg-white rounded-2xl shadow-lg overflow-hidden mb-8"
+        >
+          <div className="h-32 bg-gradient-to-r from-blue-500 to-blue-600" />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Profile Sidebar */}
-          <div className="lg:col-span-4">
-            <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl p-6 sticky top-8">
-              {/* Profile Header */}
-              <div className="text-center mb-6">
-                <div className="relative inline-block">
-                  <img
-                    src={user.avatar}
-                    alt={user.name}
-                    className="w-24 h-24 rounded-full object-cover mx-auto mb-4 border-4 border-purple-500/20"
-                  />
-                  <button className="absolute bottom-2 right-2 p-2 bg-purple-600 hover:bg-purple-500 rounded-full transition-colors duration-200">
-                    <Edit3 className="h-3 w-3 text-white" />
-                  </button>
-                </div>
-                
-                <h2 className="text-2xl font-bold text-white mb-1">{user.name}</h2>
-                <p className="text-slate-400 mb-4">{user.email}</p>
-                
-                <div className="flex items-center justify-center space-x-6 text-sm">
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-white">{user.projects}</div>
-                    <div className="text-slate-400">Projects</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-white">{user.followers.toLocaleString()}</div>
-                    <div className="text-slate-400">Followers</div>
-                  </div>
-                  <div className="text-center">
-                    <div className="text-xl font-bold text-white">{user.following}</div>
-                    <div className="text-slate-400">Following</div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div className="space-y-3">
-                <button className="w-full bg-gradient-to-r from-purple-600 to-orange-500 hover:from-purple-500 hover:to-orange-400 text-white py-3 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 flex items-center justify-center space-x-2">
-                  <Edit3 className="h-4 w-4" />
-                  <span>Edit Profile</span>
-                </button>
-                
-                <button className="w-full bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center space-x-2">
-                  <Share2 className="h-4 w-4" />
-                  <span>Share Profile</span>
-                </button>
-                
-                <button className="w-full bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-lg font-medium transition-colors duration-200 flex items-center justify-center space-x-2">
-                  <Settings className="h-4 w-4" />
-                  <span>Settings</span>
+          <div className="px-8 pb-8">
+            <div className="flex flex-col md:flex-row items-start md:items-end gap-6 -mt-16 mb-6">
+              <div className="relative">
+                <img
+                  src={profile.avatar}
+                  alt={profile.name}
+                  className="w-32 h-32 rounded-2xl border-4 border-white shadow-lg object-cover"
+                />
+                <button className="absolute bottom-2 right-2 p-2 bg-blue-600 rounded-xl text-white hover:bg-blue-700 transition-colors duration-300">
+                  <Camera className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Quick Stats */}
-              <div className="mt-6 pt-6 border-t border-slate-700">
-                <h3 className="text-sm font-medium text-slate-400 mb-3">This Month</h3>
-                <div className="space-y-2 text-sm">
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Stories Generated</span>
-                    <span className="text-white font-medium">12</span>
+              <div className="flex-1">
+                {isEditing ? (
+                  <div className="space-y-3">
+                    <input
+                      type="text"
+                      value={editedProfile.name}
+                      onChange={(e) => setEditedProfile({ ...editedProfile, name: e.target.value })}
+                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-xl font-bold text-2xl focus:border-blue-600 focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      value={editedProfile.bio}
+                      onChange={(e) => setEditedProfile({ ...editedProfile, bio: e.target.value })}
+                      className="w-full px-4 py-2 border-2 border-gray-300 rounded-xl text-gray-600 focus:border-blue-600 focus:outline-none"
+                    />
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Scenes Created</span>
-                    <span className="text-white font-medium">87</span>
-                  </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Collaborations</span>
-                    <span className="text-white font-medium">5</span>
-                  </div>
-                </div>
+                ) : (
+                  <>
+                    <h1 className="text-3xl font-bold text-gray-900">{profile.name}</h1>
+                    <p className="text-lg text-gray-600 mb-2">{profile.username}</p>
+                    <p className="text-gray-700">{profile.bio}</p>
+                  </>
+                )}
               </div>
-            </div>
-          </div>
 
-          {/* Main Content */}
-          <div className="lg:col-span-8">
-            {/* Tabs */}
-            <div className="bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl mb-6">
-              <div className="flex items-center space-x-1 p-2">
-                {[
-                  { id: 'projects', label: 'Projects', icon: Film },
-                  { id: 'followers', label: 'Followers', icon: Users },
-                  { id: 'achievements', label: 'Achievements', icon: Award }
-                ].map((tab) => (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={`flex items-center space-x-2 px-4 py-3 rounded-lg font-medium transition-all duration-200 ${
-                      activeTab === tab.id
-                        ? 'bg-purple-500 text-white'
-                        : 'text-slate-400 hover:text-slate-300 hover:bg-slate-800/50'
-                    }`}
-                  >
-                    <tab.icon className="h-4 w-4" />
-                    <span>{tab.label}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Tab Content */}
-            <div className="space-y-6">
-              {activeTab === 'projects' && (
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <h3 className="text-xl font-semibold text-white">My Projects</h3>
+              <div className="flex gap-2">
+                {isEditing ? (
+                  <>
                     <button
-                      onClick={() => onNavigate('story-generator')}
-                      className="bg-purple-600 hover:bg-purple-500 text-white px-4 py-2 rounded-lg font-medium transition-colors duration-200 flex items-center space-x-2"
+                      onClick={handleSave}
+                      className="px-6 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors duration-300 flex items-center gap-2"
                     >
-                      <Plus className="h-4 w-4" />
-                      <span>New Project</span>
+                      <Save className="w-4 h-4" />
+                      Save
                     </button>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {userProjects.map((project) => (
-                      <div
-                        key={project.id}
-                        className="group bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-xl overflow-hidden hover:border-slate-700 transition-all duration-300"
-                      >
-                        <div className="relative h-32 overflow-hidden">
-                          <img
-                            src={project.thumbnail}
-                            alt={project.title}
-                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 to-transparent" />
-                          
-                          <div className="absolute top-2 left-2">
-                            <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(project.status)}`}>
-                              {project.status}
-                            </span>
-                          </div>
-                        </div>
+                    <button
+                      onClick={handleCancel}
+                      className="px-6 py-2 bg-gray-200 text-gray-700 rounded-xl hover:bg-gray-300 transition-colors duration-300 flex items-center gap-2"
+                    >
+                      <X className="w-4 h-4" />
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    onClick={() => setIsEditing(true)}
+                    className="px-6 py-2 bg-blue-600 text-white rounded-xl hover:bg-blue-700 transition-colors duration-300 flex items-center gap-2"
+                  >
+                    <Edit2 className="w-4 h-4" />
+                    Edit Profile
+                  </button>
+                )}
+              </div>
+            </div>
 
-                        <div className="p-4">
-                          <h4 className="font-semibold text-white mb-1">{project.title}</h4>
-                          <p className="text-sm text-slate-400 mb-3">{project.type}</p>
-                          
-                          <div className="flex items-center justify-between text-xs text-slate-500">
-                            <div className="flex items-center space-x-3">
-                              <div className="flex items-center space-x-1">
-                                <Heart className="h-3 w-3" />
-                                <span>{project.likes}</span>
-                              </div>
-                              <div className="flex items-center space-x-1">
-                                <Eye className="h-3 w-3" />
-                                <span>{project.views}</span>
-                              </div>
-                            </div>
-                            <div className="flex items-center space-x-1">
-                              <Calendar className="h-3 w-3" />
-                              <span>{project.createdAt}</span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'followers' && (
-                <div>
-                  <h3 className="text-xl font-semibold text-white mb-6">Followers & Following</h3>
-                  
-                  <div className="space-y-4">
-                    {followers.map((follower) => (
-                      <div
-                        key={follower.id}
-                        className="flex items-center justify-between p-4 bg-slate-900/50 backdrop-blur-sm border border-slate-800 rounded-lg hover:border-slate-700 transition-colors duration-200"
-                      >
-                        <div className="flex items-center space-x-3">
-                          <img
-                            src={follower.avatar}
-                            alt={follower.name}
-                            className="w-12 h-12 rounded-full object-cover"
-                          />
-                          <div>
-                            <h4 className="font-medium text-white">{follower.name}</h4>
-                            <p className="text-sm text-slate-400">{follower.username}</p>
-                          </div>
-                        </div>
-                        
-                        <button
-                          className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-                            follower.isFollowing
-                              ? 'bg-slate-700 hover:bg-slate-600 text-white'
-                              : 'bg-purple-600 hover:bg-purple-500 text-white'
-                          }`}
-                        >
-                          {follower.isFollowing ? 'Following' : 'Follow'}
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {activeTab === 'achievements' && (
-                <div>
-                  <h3 className="text-xl font-semibold text-white mb-6">Achievements</h3>
-                  
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {achievements.map((achievement) => (
-                      <div
-                        key={achievement.id}
-                        className={`p-6 border rounded-xl transition-all duration-200 ${
-                          achievement.earned
-                            ? 'bg-gradient-to-br from-purple-500/20 to-orange-500/20 border-purple-500/50'
-                            : 'bg-slate-900/50 border-slate-700'
-                        }`}
-                      >
-                        <div className="flex items-start space-x-4">
-                          <div className={`p-3 rounded-lg ${
-                            achievement.earned
-                              ? 'bg-purple-500/30 text-purple-400'
-                              : 'bg-slate-700 text-slate-500'
-                          }`}>
-                            <achievement.icon className="h-6 w-6" />
-                          </div>
-                          
-                          <div className="flex-1">
-                            <h4 className={`font-semibold mb-1 ${
-                              achievement.earned ? 'text-white' : 'text-slate-400'
-                            }`}>
-                              {achievement.title}
-                            </h4>
-                            <p className="text-sm text-slate-500 mb-2">
-                              {achievement.description}
-                            </p>
-                            {achievement.earned && (
-                              <p className="text-xs text-purple-400">
-                                Earned {achievement.earnedAt}
-                              </p>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6 border-t border-gray-200">
+              <div className="flex items-center gap-3 text-gray-700">
+                <Mail className="w-5 h-5 text-blue-600" />
+                <span>{profile.email}</span>
+              </div>
+              <div className="flex items-center gap-3 text-gray-700">
+                <Calendar className="w-5 h-5 text-blue-600" />
+                <span>Joined {profile.joinDate}</span>
+              </div>
             </div>
           </div>
-        </div>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <h2 className="text-3xl font-bold text-gray-900 mb-6">My Templates</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {userTemplates.map((template, index) => (
+              <motion.div
+                key={template.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.3 + index * 0.1 }}
+              >
+              
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
       </div>
     </div>
   );
 };
-
-export default Profile;

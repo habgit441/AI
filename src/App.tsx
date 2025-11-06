@@ -7,8 +7,10 @@ import AuthModal from './components/AuthModal';
 import StoryGenerator from './components/StoryGenerator';
 import SceneBuilder from './components/SceneBuilder';
 import Templates from './components/Templates';
-import Profile from './components/Profile';
 import Footer from './components/Footer';
+import Testimonies from './components/Testimonies';
+import Learn from './components/Learn';
+import Message from './components/Message';
 
 export type Page = 'home' | 'dashboard' | 'story-generator' | 'scene-builder' | 'templates' | 'profile';
 
@@ -54,13 +56,28 @@ function App() {
         return <SceneBuilder onNavigate={handleNavigation} />;
       case 'templates':
         return <Templates onNavigate={handleNavigation} />;
-      case 'profile':
-        return <Profile user={user} onNavigate={handleNavigation} />;
-      default:
+      
+        default:
         return (
           <>
-            <Hero onGetStarted={() => handleNavigation('dashboard')} />
-            <Features />
+            <section id="home">
+              <Hero onGetStarted={() => handleNavigation('dashboard')} />
+            </section>
+
+            <section id="about">
+              <Features />
+             </section>
+
+            <section id="features">
+              <Learn />
+            </section>
+
+            <section id="contact">
+              <Testimonies />
+            </section>
+            <section id='Message'>
+                        <Message />
+            </section>
           </>
         );
     }
@@ -80,7 +97,12 @@ function App() {
         {renderContent()}
       </main>
 
-      {currentPage === 'home' && <Footer />}
+      {currentPage === 'home' && (
+        <>
+
+          <Footer />
+        </>
+      )}
       
       {showAuthModal && (
         <AuthModal 

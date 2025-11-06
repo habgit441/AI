@@ -125,9 +125,8 @@ const Footer: React.FC = () => {
               Terms of Service
             </a>
             <div className="flex items-center space-x-1 text-slate-500">
-              <span>Made with</span>
-              <Heart className="h-4 w-4 text-red-500" />
-              <span>by creators</span>
+              <span>Made by</span>
+              <span>Hab.Tech</span>
             </div>
           </div>
         </div>
